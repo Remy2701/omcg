@@ -1064,6 +1064,7 @@ pub const types = BuiltinTypesNS(
   int: builtin_type_node_int,
   float: builtin_type_node_float,
   bool: builtin_type_node_bool,
+  list: builtin_type_node_list,
 )
 
 /// The type representing the builtin types sub-module namespace.
@@ -1073,6 +1074,7 @@ pub type BuiltinTypesNS {
     int: fn() -> Module,
     float: fn() -> Module,
     bool: fn() -> Module,
+    list: fn(Module) -> Module,
   )
 }
 
@@ -1094,6 +1096,13 @@ fn builtin_type_node_float() -> Module {
 /// Creates a new builtin type node representing the `Bool` type.
 fn builtin_type_node_bool() -> Module {
   identifier_node_create("Bool")
+}
+
+/// Creates a new builtin type node representing the `Bool` type.
+fn builtin_type_node_list(inner: Module) -> Module {
+  identifier_node_create("List")
+  |> function_call.create()
+  |> function_call.add(inner)
 }
 
 // ––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––– //
