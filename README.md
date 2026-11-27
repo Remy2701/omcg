@@ -7,7 +7,7 @@ One more code generation library for gleam.
 
 ```toml
 [dependencies]
-omcg = ">= 0.2.0 and < 1.0.0"
+omcg = ">= 0.4.0 and < 1.0.0"
 ```
 
 ```gleam
