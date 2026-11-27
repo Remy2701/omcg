@@ -355,6 +355,8 @@ pub type Literal {
   Tuple(value: List(Node))
   /// A list literal `[1, 2, 3]`.
   List(value: List(Node))
+  /// A bit array literal `<<1, 2, 3>>`.
+  BitArray(value: BitArray)
 }
 
 /// The different types of nodes in the abstract syntax tree.
@@ -721,6 +723,9 @@ pub fn node_to_string(node: Node, indent: Int) -> String {
             False -> "[" <> string.join(values_str, ", ") <> "]"
           }
         }
+        BitArray(value:) -> {
+          "<<" <> bit_array_to_string(value) <> ">>"
+        }
       }
     SectionComment(comment) -> section_comment.render(comment)
     LetDefinition(pattern:, type_:, value:) -> {
@@ -733,6 +738,18 @@ pub fn node_to_string(node: Node, indent: Int) -> String {
       <> " = "
       <> node_to_string(value, indent)
     }
+  }
+}
+
+fn bit_array_to_string(value: BitArray) -> String {
+  case value {
+    <<value:8, rest:bits>> ->
+      case bit_array_to_string(rest) {
+        "" -> int.to_string(value)
+        rest -> int.to_string(value) <> ", " <> rest
+      }
+
+    _ -> ""
   }
 }
 
@@ -1183,6 +1200,7 @@ pub const literal = LiteralNS(
   tuple: tuple_node_create,
   nested_tuple: nested_tuple_node_create,
   list: list_node_create,
+  bit_array: bit_array_node_create,
   nil: Module(imports: [], node: Identifier("Nil")),
 )
 
@@ -1196,6 +1214,7 @@ pub type LiteralNS {
     tuple: fn(List(Module)) -> Module,
     nested_tuple: fn(List(Module)) -> Module,
     list: fn(List(Module)) -> Module,
+    bit_array: fn(BitArray) -> Module,
     nil: Module,
   )
 }
@@ -1281,6 +1300,10 @@ fn list_node_create(value: List(Module)) -> Module {
       _ -> module
     }
   })
+}
+
+fn bit_array_node_create(value: BitArray) -> Module {
+  create_module(Literal(BitArray(value)))
 }
 
 // ––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––– //

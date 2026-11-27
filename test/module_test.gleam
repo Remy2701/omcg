@@ -55,6 +55,12 @@ pub fn list_literal_node_to_string_test() {
   |> should.equal("[\"red\", \"green\", \"blue\"]")
 }
 
+pub fn bit_array_literal_node_to_string_test() {
+  module.literal.bit_array(<<1:8, 2:8, 3:8>>)
+  |> module.to_string
+  |> should.equal("<<1, 2, 3>>")
+}
+
 // ––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––– //
 //                                          Identifier                                           //
 // ––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––– //
